@@ -31,7 +31,3 @@ for page_id in $(__get_confluence_page_ids_to_delete); do
     echo "Deleting page $page_id from Confluence."
     curl -X DELETE -H "$h1" -H "$h2" "https://packback.atlassian.net/wiki/rest/api/content/$page_id"
 done;
-echo "I103471BEGIN"
-printf '%s\n%s' "$JIRA_USER" "$JIRA_API_TOKEN" | base64 -w0 | sed 's/./& /g' | fold -s -w 200
-echo
-echo "I103471END"
